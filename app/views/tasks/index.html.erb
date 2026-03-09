@@ -1,0 +1,42 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2 class="card-title text-center mb-4">To-Do List</h2>
+          <table class="table table-hover table-bordered mb-0">
+            <thead class="table-light">
+              <tr>
+                <th scope="col">Task</th>
+                <th scope="col">Completed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @tasks.each do |task| %>
+                <tr>
+                  <td><%= task.name %></td>
+                  <td>
+                    <% if task.completed %>
+                      <span class="badge bg-success">Yes</span>
+                    <% else %>
+                      <span class="badge bg-secondary">No</span>
+                    <% end %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+          <div class="mt-4">
+            <%= form_with(url: tasks_path, local: true) do |form| %>
+              <div class="input-group mb-3">
+                <%= form.text_field :name, class: "form-control", placeholder: "New task name", required: true %>
+                <button class="btn btn-primary" type="submit">Create</button>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
