@@ -9,6 +9,7 @@
               <tr>
                 <th scope="col">Task</th>
                 <th scope="col">Completed</th>
+                <th scope="col">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -16,23 +17,41 @@
                 <tr>
                   <td><%= task.name %></td>
                   <td>
-                    <% if task.completed %>
-                      <span class="badge bg-success">Yes</span>
-                    <% else %>
-                      <span class="badge bg-secondary">No</span>
+                    <%= form_with url: toggle_complete_task_path(task), method: :patch, local: true do %>
+                      <% if task.completed %>
+                        <button class="btn btn-success btn-sm" type="submit">Yes</button>
+                      <% else %>
+                        <button class="btn btn-secondary btn-sm" type="submit">No</button>
+                      <% end %>
                     <% end %>
+                  </td>
+                  <td>
+                    <div class="d-flex gap-2">
+                      <% if params[:edit_id].to_i == task.id %>
+                        <%= form_with(model: task, url: task_path(task), method: :patch, local: true) do |form| %>
+                          <%= form.text_field :name, class: "form-control", required: true %>
+                          <button class="btn btn-primary btn-sm" type="submit">Save</button>
+                          <%= link_to 'Cancel', root_path, class: 'btn btn-secondary btn-sm ms-2' %>
+                        <% end %>
+                      <% else %>
+                        <%= link_to 'Edit', root_path(edit_id: task.id), class: 'btn btn-warning btn-sm' %>
+                        <%= form_with url: task_path(task), method: :delete, local: true do %>
+                          <button class="btn btn-danger btn-sm" type="submit" onclick="return confirm('Are you sure?')">Delete</button>
+                        <% end %>
+                      <% end %>
+                    </div>
                   </td>
                 </tr>
               <% end %>
             </tbody>
           </table>
           <div class="mt-4">
-            <%= form_with(url: tasks_path, local: true) do |form| %>
+            <%= form_with(model: Task.new, local: true) do |form| %>
               <div class="input-group mb-3">
                 <%= form.text_field :name, class: "form-control", placeholder: "New task name", required: true %>
                 <button class="btn btn-primary" type="submit">Create</button>
               </div>
-            <% end %>
+            <% end %>          
           </div>
         </div>
       </div>
